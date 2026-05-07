@@ -21,6 +21,11 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'nik',              // Tambahkan ini
+        'role',             // Tambahkan ini
+        'no_hp',            // Tambahkan ini
+        'golongan_darah',   // Tambahkan ini
+        'alamat',           // Tambahkan ini
     ];
 
     /**

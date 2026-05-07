@@ -14,13 +14,14 @@ return new class extends Migration
         Schema::create('users', function (Blueprint $table) {
             $table->id(); // Ini membuat nomor ID unik otomatis
             $table->string('name'); // Kolom untuk Nama
-            $table->string('email')->unique(); // Kolom Email (tidak boleh ada yang sama)
+            $table->string('nik', 16)->unique()->nullable();
+            $table->string('email')->unique()->nullable(); // Kolom Email (tidak boleh ada yang sama)
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password'); // Kolom Password
             
-            // --- INI BAGIAN YANG KITA TAMBAHKAN ---
-            // Kolom role untuk membedakan 4 jenis user
-            $table->enum('role', ['pendonor', 'pelayanan', 'screening', 'stok_darah'])->default('pendonor');
+
+            // Kolom role untuk membedakan 5 jenis user
+            $table->enum('role', ['admin', 'pendonor', 'pelayanan', 'screening', 'stok_darah'])->default('pendonor');
             
             // Kolom tambahan untuk data pendonor
             $table->string('no_hp')->nullable(); 

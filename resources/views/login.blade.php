@@ -16,17 +16,39 @@
                     <p class="text-muted">Silakan masuk untuk melanjutkan</p>
                 </div>
 
-                <form>
-                    <div class="mb-3">
-                        <label class="form-label">Email</label>
-                        <input type="email" class="form-control" placeholder="Masukkan email" required>
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label">Password</label>
-                        <input type="password" class="form-control" placeholder="Masukkan password" required>
-                    </div>
-                    <button type="button" class="btn btn-danger w-100 fw-bold mb-3">Masuk</button>
-                </form>
+
+                    <form action="/login" method="POST">
+                        @csrf
+                        
+                        <!-- Menampilkan pesan error jika login gagal -->
+                        @if($errors->any())
+                            <div class="alert alert-danger pb-0">
+                                <ul>
+                                    @foreach($errors->all() as $error)
+                                        <li>{{ $error }}</li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                        @endif
+
+                        <!-- Jika registrasi sukses, tampilkan pesan -->
+                        @if(session('success'))
+                            <div class="alert alert-success">{{ session('success') }}</div>
+                        @endif
+
+                        <div class="mb-3">
+                            <label class="form-label">NIK (Nomor Induk Kependudukan)</label>
+                            <!-- Name-nya diganti jadi nik, type diganti text -->
+                            <input type="text" name="nik" class="form-control" placeholder="Masukkan 16 digit NIK" maxlength="16" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Password</label>
+                            <!-- Tambahkan name="password" -->
+                            <input type="password" name="password" class="form-control" placeholder="Masukkan password" required>
+                        </div>
+                        <!-- Ubah type="button" menjadi type="submit" -->
+                        <button type="submit" class="btn btn-danger w-100 fw-bold mb-3">Masuk</button>
+                    </form>
 
                 <div class="text-center">
                     <p class="mb-0">Belum punya akun? <a href="#" class="text-danger fw-bold text-decoration-none">Daftar di sini</a></p>

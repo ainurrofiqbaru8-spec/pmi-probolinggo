@@ -29,7 +29,7 @@
                     <li class="nav-item"><a class="nav-link" href="#stok">Info Stok Darah</a></li>
                     <li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
                     <li class="nav-item ms-lg-3">
-                        <a class="btn btn-light text-danger fw-bold rounded-pill px-4" href="/login">Ayo Donor!</a>
+                        <a class="btn btn-light text-danger fw-bold rounded-pill px-4" href="/ayo-donor">Ayo Donor!</a>
                     </li>
                 </ul>
             </div>
@@ -184,7 +184,7 @@
             </div>
         </div>
     </section>
-    <!-- BATAS AKHIR EDUKASI -->
+    
 
     <section id="faq" class="container mt-5 pt-5 mb-5">
         <div class="text-center mb-5">
